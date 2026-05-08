@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Редактирование{% endblock %}
+{% block content %}
+<div style="background: #fff; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-top: 0;">Настройка профиля</h2>
+    <form method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Отображаемое имя</label>
+            <input type="text" name="display_name" value="{{ profile_data.display_name or '' }}" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Развернутая информация</label>
+            <textarea name="bio_info" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">{{ profile_data.bio_info or '' }}</textarea>
+        </div>
+        <div>
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Проекты (каждый с новой строки)</label>
+            <textarea name="projects_list" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">{{ profile_data.projects_list or '' }}</textarea>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button type="submit" style="background: #2ecc71; color: #fff; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer;">Сохранить</button>
+            <a href="/profile/{{ profile_data.username }}" style="padding: 12px 24px; background: #eee; color: #333; text-decoration: none; border-radius: 4px;">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

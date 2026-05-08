@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Все портфолио{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 1.5rem;">Открытые профили</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+    {% for profile_data in portfolio_list %}
+    <a href="/profile/{{ profile_data.username }}" style="text-decoration: none; color: inherit;">
+        <div style="background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: transform 0.2s; border: 1px solid var(--border);">
+            <h3 style="margin-top: 0; color: var(--primary);">{{ profile_data.display_name or profile_data.username }}</h3>
+            <p style="color: #666; font-size: 0.95rem;">{{ (profile_data.bio_info or 'Описание отсутствует')[:100] }}{% if profile_data.bio_info and profile_data.bio_info|length > 100 %}...{% endif %}</p>
+        </div>
+    </a>
+    {% else %}
+    <p style="grid-column: 1/-1; text-align: center; color: #888;">Пока нет опубликованных портфолио.</p>
+    {% endfor %}
+</div>
+{% endblock %}

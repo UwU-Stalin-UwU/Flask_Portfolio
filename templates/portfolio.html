@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Портфолио {{ profile_data.username }}{% endblock %}
+{% block content %}
+<div style="background: #fff; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+        <h2 style="margin: 0;">{{ profile_data.display_name or profile_data.username }}</h2>
+        {% if session.get('username') == profile_data.username %}
+            <a href="/profile/{{ profile_data.username }}/manage" style="background: var(--primary); color: #fff; padding: 8px 16px; border-radius: 4px; text-decoration: none;">Редактировать</a>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 1.5rem;">
+        <h4 style="color: #888; margin-bottom: 5px;">Развернутая информация</h4>
+        <p style="line-height: 1.6; color: #444; white-space: pre-wrap;">{{ profile_data.bio_info or 'Информация не заполнена.' }}</p>
+    </div>
+
+    <div>
+        <h4 style="color: #888; margin-bottom: 5px;">Список проектов</h4>
+        {% if profile_data.projects_list %}
+            <ul style="padding-left: 20px; color: #444; line-height: 1.8;">
+                {% for proj in profile_data.projects_list.split('\n') if proj.strip() %}
+                    <li>{{ proj.strip() }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p style="color: #999;">Проекты не указаны.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
